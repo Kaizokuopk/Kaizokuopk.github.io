@@ -128,5 +128,15 @@
     "qty": 1,
     "images": ["images/12.jpg", "images/12b.webp", "images/12c.webp"],
     "description": "100% Authentic and sealed pop\n10/10 condition"
+  },
+  {
+    "category": "Figures",
+    "title": "Power (Bunny Girl Ver.) Figure",
+    "series": "Chainsaw Man",
+    "condition": "In Stock",
+    "pricePkr": 3250,
+    "qty": 1,
+    "images": ["images/13.jpg", "images/13b.jpg", "images/13c.jpg"],
+    "description": ""
   }
 ]
