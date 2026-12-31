@@ -20,5 +20,126 @@
     "qty": 1,
     "image": "images/2.jpg",
     "description": "Frieren in a light green ruffle dress with circular black base."
+  },
+  {
+    "id": "FIG-003",
+    "category": "Figures",
+    "title": "Muichiro Tokito Noodle Stopper Figure",
+    "series": "Demon Slayer",
+    "condition": "In Stock",
+    "pricePkr": 2750,
+    "qty": 1,
+    "image": "images/3.jpg",
+    "description": "Noodle stopper anime figure."
+  },
+  {
+    "id": "MRC-001",
+    "category": "Merch",
+    "title": "One Piece Pocket Watch / Log-Pose Necklace",
+    "series": "One Piece",
+    "condition": "In Stock",
+    "pricePkr": 2000,
+    "qty": 1,
+    "image": "images/4.jpg",
+    "description": "One Piece pocket watch & Log-Pose necklace."
+  },
+  {
+    "id": "FIG-004",
+    "category": "Figures",
+    "title": "Kaoruko Waguri Noodle Stopper Figure",
+    "series": "The Fragrant Flower Blooms with Dignity",
+    "condition": "In Stock",
+    "pricePkr": 2950,
+    "qty": 1,
+    "image": "images/5.jpg",
+    "description": "Noodle stopper anime figure."
+  },
+  {
+    "id": "FIG-005",
+    "category": "Figures",
+    "title": "Anya Forger Statue Figure",
+    "series": "Spy x Family",
+    "condition": "In Stock",
+    "pricePkr": 2850,
+    "qty": 1,
+    "image": "images/6.jpg",
+    "description": "Anya Forger collectible statue figure."
+  },
+  {
+    "id": "FIG-006",
+    "category": "Figures",
+    "title": "Mob (Shigeo Kageyama) Look-Up Figure",
+    "series": "Mob Psycho 100",
+    "condition": "Slightly Rough",
+    "pricePkr": 2000,
+    "qty": 1,
+    "image": "images/7.jpg",
+    "description": "Mob Psycho 100 Look-Up sitting figure (slightly rough condition)."
+  },
+  {
+    "id": "FIG-007",
+    "category": "Figures",
+    "title": "Reigen Arataka Look-Up Figure",
+    "series": "Mob Psycho 100",
+    "condition": "In Stock",
+    "pricePkr": 2500,
+    "qty": 1,
+    "image": "images/7.jpg",
+    "description": "Mob Psycho 100 Look-Up sitting figure."
+  },
+  {
+    "id": "FIG-008",
+    "category": "Figures",
+    "title": "Rindou Haitani Figure (Original)",
+    "series": "Tokyo Revengers",
+    "condition": "Original",
+    "pricePkr": 2750,
+    "qty": 1,
+    "image": "images/8.jpg",
+    "description": "Original Tokyo Revengers Rindou Haitani figure."
+  },
+  {
+    "id": "FIG-009",
+    "category": "Figures",
+    "title": "Mikey (Manjiro Sano) Figure",
+    "series": "Tokyo Revengers",
+    "condition": "In Stock",
+    "pricePkr": 2200,
+    "qty": 1,
+    "image": "images/9.jpg",
+    "description": "Tokyo Revengers Mikey collectible figure."
+  },
+  {
+    "id": "FIG-010",
+    "category": "Figures",
+    "title": "Madoka Kaname Figure",
+    "series": "Madoka Magica",
+    "condition": "In Stock",
+    "pricePkr": 2750,
+    "qty": 1,
+    "image": "images/10.jpg",
+    "description": "Puella Magi Madoka Magica figure."
+  },
+  {
+    "id": "FIG-011",
+    "category": "Figures",
+    "title": "Guts Berserker Armor Figure",
+    "series": "Berserk",
+    "condition": "In Stock",
+    "pricePkr": 2950,
+    "qty": 1,
+    "image": "images/11.jpg",
+    "description": "Guts in Berserker Armor anime figure."
+  },
+  {
+    "id": "FNK-001",
+    "category": "Funko",
+    "title": "Katsuki Bakugo Funko Pop #249 (Original w/ Box)",
+    "series": "My Hero Academia",
+    "condition": "Original w/ Box",
+    "pricePkr": 5500,
+    "qty": 1,
+    "image": "images/12.jpg",
+    "description": "Original My Hero Academia Katsuki Bakugo Funko Pop #249 (Special Edition) with box."
   }
 ]

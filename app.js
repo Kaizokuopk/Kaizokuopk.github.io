@@ -6,7 +6,7 @@ const CONFIG = {
   DELIVERY_CHARGE: 350,
   ITEMS_PER_PAGE: 24,
   IG_HANDLE: "kaizokuo.pk",
-  DEFAULT_CATEGORIES: ["Manga", "Figures", "Merch", "Plushies"]
+  DEFAULT_CATEGORIES: ["Manga", "Figures", "Funko", "Merch", "Plushies"]
 };
 
 const PLACEHOLDER_SVG =
@@ -118,6 +118,10 @@ function normalizeCategory(raw) {
     figures: "Figures",
     statue: "Figures",
     statues: "Figures",
+    funko: "Funko",
+    funkos: "Funko",
+    "funko pop": "Funko",
+    pop: "Funko",
     merch: "Merch",
     merchandise: "Merch",
     keychain: "Merch",
