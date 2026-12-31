@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAIZOKUO.PK — Manga, Anime Figures, Merch &amp; Plushies</title>
+  <meta name="description" content="Authentic Manga, Anime Figures, Merch &amp; Plushies in Pakistan. Live stock inventory — claim via Instagram DM @kaizokuo.pk." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Banner -->
+  <div class="top-banner">
+    KAIZOKUO.PK • LIVE INVENTORY • DELIVERING ALL OVER PAKISTAN • CLAIM VIA INSTAGRAM DM
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Main Store Area -->
+    <div class="main-area" id="mainArea">
+      <header class="site-header">
+        <div class="brand">
+          <img src="images/logo.png" alt="Kaizokuo.pk logo" class="brand-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-title-row">
+              <h1>KAIZOKUO.PK</h1>
+              <span class="live-pill" id="livePill" title="Inventory status">
+                <span class="live-dot"></span>
+                <span id="livePillText">LIVE STOCK</span>
+              </span>
+            </div>
+            <p class="subtitle">Authentic Manga, Anime Figures, Merch &amp; Plushies • Originals Only • Online Payment</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="https://instagram.com/kaizokuo.pk" target="_blank" rel="noopener noreferrer" class="ig-link-btn" aria-label="Instagram @kaizokuo.pk">
+            @kaizokuo.pk
+          </a>
+          <button class="cart-toggle-btn" id="cartToggleBtn" aria-label="Open Order Cart">
+            <span class="cart-icon" aria-hidden="true">🛒</span>
+            <span class="cart-label">Cart</span>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Controls -->
+      <section class="controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search manga, figures, plushies, merch, series, or item ID..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="tabs-row">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories"></div>
+        </div>
+
+        <div class="series-pills-wrap" id="seriesPillsWrap">
+          <div class="series-pills" id="seriesPills" aria-label="Filter by series"></div>
+        </div>
+
+        <div class="meta-bar">
+          <div class="meta-left">
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="stock">Most In Stock</option>
+            </select>
+            <label class="stock-filter-label">
+              <input type="checkbox" id="inStockOnly" />
+              <span>In stock only</span>
+            </label>
+          </div>
+          <span class="item-count" id="itemCount">Loading inventory...</span>
+        </div>
+      </section>
+
+      <!-- Product Grid -->
+      <main class="product-grid" id="productGrid"></main>
+
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <p class="empty-title">No matching items found</p>
+        <p class="empty-subtitle">Try clearing your search or switching category/series filters.</p>
+        <button class="reset-filters-btn" id="resetFiltersBtn">Reset Filters</button>
+      </div>
+
+      <!-- Pagination -->
+      <nav class="pagination" id="pagination" aria-label="Product pages"></nav>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <p class="footer-brand">KAIZOKUO.PK</p>
+        <p>All listed items are originals • Online payment only • Delivering all over Pakistan</p>
+        <p>Add items to your cart and tap <strong>Claim via Instagram</strong> to send your order to <a href="https://instagram.com/kaizokuo.pk" target="_blank" rel="noopener noreferrer">@kaizokuo.pk</a>.</p>
+      </footer>
+    </div>
+
+    <!-- Right-Side Cart Drawer (~25% width on desktop) -->
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Order cart">
+      <div class="cart-header">
+        <div>
+          <h2>YOUR ORDER CART</h2>
+          <span class="cart-subtitle" id="cartItemCountText">0 Items</span>
+        </div>
+        <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close Cart">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="empty-cart">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotalText">PKR 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Charges</span>
+          <span id="deliveryText">PKR 350</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="totalText">PKR 0</span>
+        </div>
+        <button class="claim-btn" id="claimIgBtn" disabled>
+          CLAIM VIA INSTAGRAM
+          <small>Copies order summary &amp; opens @kaizokuo.pk</small>
+        </button>
+        <button class="copy-fallback-btn" id="copyOrderBtn" disabled>Copy order text to clipboard</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile backdrop when cart drawer is open -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Order summary copied!</div>
+  <script src="app.js"></script>
+</body>
+</html>
