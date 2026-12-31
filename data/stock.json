@@ -1,0 +1,24 @@
+[
+  {
+    "id": "FIG-001",
+    "category": "Figures",
+    "title": "Izuku Midoriya (Dark Deku) Blackwhip Figure",
+    "series": "My Hero Academia",
+    "condition": "In Stock",
+    "pricePkr": 8500,
+    "qty": 1,
+    "image": "images/1.webp",
+    "description": "Dynamic Blackwhip pose figure with base."
+  },
+  {
+    "id": "FIG-002",
+    "category": "Figures",
+    "title": "Frieren (Green Dress Ver.) Figure",
+    "series": "Frieren",
+    "condition": "In Stock",
+    "pricePkr": 7500,
+    "qty": 1,
+    "image": "images/2.webp",
+    "description": "Frieren in a light green ruffle dress with circular black base."
+  }
+]
