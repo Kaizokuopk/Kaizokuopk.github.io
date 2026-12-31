@@ -126,7 +126,7 @@
     "condition": "Original w/ Box",
     "pricePkr": 5500,
     "qty": 1,
-    "images": ["images/12.jpg"],
-    "description": ""
+    "images": ["images/12.jpg", "images/12b.webp", "images/12c.webp"],
+    "description": "100% Authentic and sealed pop\n10/10 condition"
   }
 ]

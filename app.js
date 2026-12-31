@@ -556,7 +556,6 @@ function render() {
           <div class="card-body">
             <p class="card-series">${escapeHtml(p.series)}</p>
             <h3 class="card-title">${escapeHtml(p.title)}</h3>
-            ${p.description ? `<p class="card-desc">${escapeHtml(p.description)}</p>` : ""}
             <div class="card-bottom">
               <div class="card-price-row">
                 <div class="card-price">${formatPkr(p.pricePkr)}</div>
