@@ -1,7 +1,7 @@
 const CONFIG = {
   // Paste your Google Sheet "Publish to web -> CSV" URL here to update 200+ items live.
   // Leave blank to load from FALLBACK_JSON_URL (data/stock.json).
-  SHEET_CSV_URL: "",
+  SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/1bVUyTSfUOGm9mB1ROm0xnyIuQ3d5o2DXsM2-Tm7elG4/gviz/tq?tqx=out:csv&sheet=Inventory",
   FALLBACK_JSON_URL: "data/stock.json",
   DELIVERY_CHARGE: 350,
   ITEMS_PER_PAGE: 24,
@@ -56,6 +56,7 @@ const seriesPillsWrap = document.getElementById("seriesPillsWrap");
 const seriesPillsEl = document.getElementById("seriesPills");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
+const inStockOnlyEl = document.getElementById("inStockOnly");
 const resetFiltersBtn = document.getElementById("resetFiltersBtn");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartBackdrop = document.getElementById("cartBackdrop");
@@ -369,10 +370,18 @@ async function loadProducts() {
     try {
       const res = await fetch(CONFIG.SHEET_CSV_URL, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const contentType = (res.headers.get("content-type") || "").toLowerCase();
       const csvText = await res.text();
-      const parsed = parseProductsFromCSV(csvText);
-      if (parsed.length > 0) {
-        products = parsed;
+      const trimmed = csvText.trim();
+      if (contentType.includes("text/html") || trimmed.startsWith("<")) {
+        throw new Error("Sheet is not publicly viewable yet (returned HTML)");
+      }
+      const rows = parseCSVRows(csvText);
+      const hasValidHeaders =
+        rows.length >= 1 &&
+        rows[0].some((h) => ["title", "name", "product", "item", "item name"].includes(h.trim().toLowerCase()));
+      if (hasValidHeaders) {
+        products = parseProductsFromCSV(csvText);
         loaded = true;
       }
     } catch (err) {
@@ -480,8 +489,10 @@ function renderSeriesPills() {
 
 function getFilteredProducts() {
   const q = searchInput.value.trim().toLowerCase();
+  const inStockOnly = inStockOnlyEl && inStockOnlyEl.checked;
 
   const list = products.filter((p) => {
+    if (inStockOnly && p.qty <= 0) return false;
     const matchCat = activeCategory === "all" || p.catKey === activeCategory;
     const matchSeries = activeSeries === "all" || p.series.toLowerCase() === activeSeries.toLowerCase();
     const matchSearch =
@@ -945,10 +956,18 @@ sortSelect.addEventListener("change", () => {
   render();
 });
 
+if (inStockOnlyEl) {
+  inStockOnlyEl.addEventListener("change", () => {
+    currentPage = 1;
+    render();
+  });
+}
+
 resetFiltersBtn.addEventListener("click", () => {
   searchInput.value = "";
   activeCategory = "all";
   activeSeries = "all";
+  if (inStockOnlyEl) inStockOnlyEl.checked = false;
   sortSelect.value = "featured";
   currentPage = 1;
   renderCategoryTabs();
