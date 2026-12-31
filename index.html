@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KAIZOKUO.PK — Manga, Anime Figures, Merch &amp; Plushies</title>
-  <meta name="description" content="Authentic Manga, Anime Figures, Merch &amp; Plushies in Pakistan. Live stock inventory — claim via Instagram DM @kaizokuo.pk." />
+  <meta name="description" content="Authentic Manga, Anime Figures, Merch &amp; Plushies. Delivery All over Pakistan — claim via Instagram DM @kaizokuo.pk." />
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- Top Announcement Banner -->
   <div class="top-banner">
-    KAIZOKUO.PK • LIVE INVENTORY • DELIVERING ALL OVER PAKISTAN • CLAIM VIA INSTAGRAM DM
+    KAIZOKUO.PK • DELIVERY ALL OVER PAKISTAN • CLAIM VIA INSTAGRAM DM
   </div>
 
   <div class="app-wrapper">
@@ -23,12 +23,8 @@
           <div>
             <div class="brand-title-row">
               <h1>KAIZOKUO.PK</h1>
-              <span class="live-pill" id="livePill" title="Inventory status">
-                <span class="live-dot"></span>
-                <span id="livePillText">LIVE STOCK</span>
-              </span>
             </div>
-            <p class="subtitle">Authentic Manga, Anime Figures, Merch &amp; Plushies • Originals Only • Online Payment</p>
+            <p class="subtitle">Authentic Manga, Anime Figures, Merch &amp; Plushies • Delivery All over Pakistan</p>
           </div>
         </div>
         <div class="header-actions">
@@ -54,7 +50,7 @@
             type="search"
             id="searchInput"
             class="search-input"
-            placeholder="Search manga, figures, plushies, merch, series, or item ID..."
+            placeholder="Search manga, figures, funko, plushies, merch, or series..."
             autocomplete="off"
           />
         </div>
@@ -75,12 +71,8 @@
               <option value="high">Price: High to Low</option>
               <option value="stock">Most In Stock</option>
             </select>
-            <label class="stock-filter-label">
-              <input type="checkbox" id="inStockOnly" />
-              <span>In stock only</span>
-            </label>
           </div>
-          <span class="item-count" id="itemCount">Loading inventory...</span>
+          <span class="item-count" id="itemCount">Loading items...</span>
         </div>
       </section>
 
@@ -100,7 +92,7 @@
       <!-- Footer -->
       <footer class="site-footer">
         <p class="footer-brand">KAIZOKUO.PK</p>
-        <p>All listed items are originals • Online payment only • Delivering all over Pakistan</p>
+        <p>Delivery All over Pakistan</p>
         <p>Add items to your cart and tap <strong>Claim via Instagram</strong> to send your order to <a href="https://instagram.com/kaizokuo.pk" target="_blank" rel="noopener noreferrer">@kaizokuo.pk</a>.</p>
       </footer>
     </div>
@@ -141,6 +133,30 @@
 
   <!-- Mobile backdrop when cart drawer is open -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
+
+  <!-- Product Quick-View Lightbox / Multi-Photo Modal -->
+  <div class="product-modal hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="product-modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close preview">&times;</button>
+      <div class="modal-gallery" id="modalGallery">
+        <img id="modalImg" src="" alt="" />
+        <button class="modal-nav-btn modal-prev hidden" id="modalPrevBtn" aria-label="Previous photo">&#8249;</button>
+        <button class="modal-nav-btn modal-next hidden" id="modalNextBtn" aria-label="Next photo">&#8250;</button>
+        <span class="modal-photo-count hidden" id="modalPhotoCount">1 / 1</span>
+        <div class="modal-dots hidden" id="modalDots" role="tablist" aria-label="Product photos"></div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-badges" id="modalBadges"></div>
+        <p class="modal-series" id="modalSeries"></p>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-desc hidden" id="modalDesc"></p>
+        <div class="modal-bottom">
+          <div class="modal-price" id="modalPrice"></div>
+          <button class="add-btn modal-add-btn" id="modalAddBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Order summary copied!</div>
   <script src="app.js"></script>

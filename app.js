@@ -1,5 +1,5 @@
 const CONFIG = {
-  // Paste your Google Sheet "Publish to web -> CSV" URL here to update 200+ items live (just like Touhou Store).
+  // Paste your Google Sheet "Publish to web -> CSV" URL here to update 200+ items live.
   // Leave blank to load from FALLBACK_JSON_URL (data/stock.json).
   SHEET_CSV_URL: "",
   FALLBACK_JSON_URL: "data/stock.json",
@@ -41,6 +41,11 @@ let activeSeries = "all";
 let currentPage = 1;
 let toastTimer = null;
 
+// Modal state
+let modalProduct = null;
+let modalImgIndex = 0;
+let touchStartX = 0;
+
 // DOM refs
 const productGrid = document.getElementById("productGrid");
 const emptyState = document.getElementById("emptyState");
@@ -51,7 +56,6 @@ const seriesPillsWrap = document.getElementById("seriesPillsWrap");
 const seriesPillsEl = document.getElementById("seriesPills");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
-const inStockOnlyEl = document.getElementById("inStockOnly");
 const resetFiltersBtn = document.getElementById("resetFiltersBtn");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartBackdrop = document.getElementById("cartBackdrop");
@@ -63,8 +67,23 @@ const deliveryText = document.getElementById("deliveryText");
 const totalText = document.getElementById("totalText");
 const claimIgBtn = document.getElementById("claimIgBtn");
 const copyOrderBtn = document.getElementById("copyOrderBtn");
-const livePillText = document.getElementById("livePillText");
 const toast = document.getElementById("toast");
+
+// Modal DOM refs
+const productModal = document.getElementById("productModal");
+const modalCloseBtn = document.getElementById("modalCloseBtn");
+const modalGallery = document.getElementById("modalGallery");
+const modalImg = document.getElementById("modalImg");
+const modalPrevBtn = document.getElementById("modalPrevBtn");
+const modalNextBtn = document.getElementById("modalNextBtn");
+const modalPhotoCount = document.getElementById("modalPhotoCount");
+const modalDots = document.getElementById("modalDots");
+const modalBadges = document.getElementById("modalBadges");
+const modalSeries = document.getElementById("modalSeries");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+const modalPrice = document.getElementById("modalPrice");
+const modalAddBtn = document.getElementById("modalAddBtn");
 
 // Close cart by default on mobile screens so it doesn't cover the catalog
 if (window.innerWidth <= 900) {
@@ -101,6 +120,13 @@ function parseQty(val) {
   if (s === "sold out" || s === "out of stock" || s === "no") return 0;
   const num = parseInt(s.replace(/[^0-9-]/g, ""), 10);
   return Number.isFinite(num) ? Math.max(0, num) : 0;
+}
+
+function slugify(str) {
+  return String(str ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "item";
 }
 
 function normalizeCategory(raw) {
@@ -151,6 +177,39 @@ function resolveImageUrl(raw) {
   if (/^https?:\/\//i.test(s) || s.startsWith("data:")) return s;
   if (s.startsWith("images/") || s.startsWith("./")) return s;
   return `images/${s}`;
+}
+
+function parseImageList(item) {
+  const rawEntries = [];
+  const pushVal = (v) => {
+    if (Array.isArray(v)) {
+      v.forEach(pushVal);
+    } else if (typeof v === "string") {
+      // Split comma or pipe separated paths (e.g. "images/1.jpg, images/1b.jpg")
+      v.split(/[,|]+/).forEach((part) => {
+        const trimmed = part.trim();
+        if (trimmed) rawEntries.push(trimmed);
+      });
+    }
+  };
+
+  pushVal(item.images);
+  pushVal(item.image);
+
+  const seen = new Set();
+  const resolved = [];
+  for (const raw of rawEntries) {
+    const url = resolveImageUrl(raw);
+    if (!seen.has(url)) {
+      seen.add(url);
+      resolved.push({ raw, url });
+    }
+  }
+
+  if (resolved.length === 0) {
+    return [{ raw: "", url: PLACEHOLDER_SVG }];
+  }
+  return resolved;
 }
 
 function handleImgError(img) {
@@ -220,25 +279,33 @@ function findColumnIndex(headers, candidates) {
 }
 
 function normalizeProductList(rawItems) {
-  const idCounters = {};
+  const usedIds = new Map();
   return rawItems
     .map((item, idx) => {
       const title = String(item.title ?? "").trim();
       if (!title) return null;
       const category = normalizeCategory(item.category);
       const catKey = category.toLowerCase();
+
+      // Internal cart key — generated from title slug if not provided (never displayed publicly)
       let id = String(item.id ?? "").trim();
       if (!id) {
-        const prefix = category.replace(/[^a-zA-Z]/g, "").slice(0, 3).toUpperCase() || "ITM";
-        idCounters[prefix] = (idCounters[prefix] || 0) + 1;
-        id = `${prefix}-${String(idCounters[prefix]).padStart(3, "0")}`;
+        const base = slugify(title);
+        const count = (usedIds.get(base) || 0) + 1;
+        usedIds.set(base, count);
+        id = count === 1 ? base : `${base}-${count}`;
+      } else {
+        const count = (usedIds.get(id) || 0) + 1;
+        usedIds.set(id, count);
+        if (count > 1) id = `${id}-${count}`;
       }
+
       const series = String(item.series ?? "").trim() || "Other";
       const condition = String(item.condition ?? "").trim();
       const description = String(item.description ?? "").trim();
       const pricePkr = parsePrice(item.pricePkr);
       const qty = parseQty(item.qty);
-      const rawImage = String(item.image ?? "").trim();
+      const media = parseImageList(item);
 
       return {
         idx,
@@ -251,8 +318,10 @@ function normalizeProductList(rawItems) {
         description,
         pricePkr,
         qty,
-        rawImage,
-        image: resolveImageUrl(rawImage)
+        images: media.map((m) => m.url),
+        rawImages: media.map((m) => m.raw),
+        image: media[0].url,
+        rawImage: media[0].raw
       };
     })
     .filter(Boolean);
@@ -270,7 +339,7 @@ function parseProductsFromCSV(csvText) {
   const condIdx = findColumnIndex(headers, ["condition", "status", "grade"]);
   const priceIdx = findColumnIndex(headers, ["pricepkr", "price (pkr)", "price", "pkr", "cost"]);
   const qtyIdx = findColumnIndex(headers, ["qty", "stock", "quantity", "count", "available"]);
-  const imgIdx = findColumnIndex(headers, ["image", "photo", "img", "image url", "photo url"]);
+  const imgIdx = findColumnIndex(headers, ["images", "photos", "image", "photo", "img", "image url", "photo url"]);
   const descIdx = findColumnIndex(headers, ["description", "notes", "desc", "details", "note"]);
 
   const items = [];
@@ -286,7 +355,7 @@ function parseProductsFromCSV(csvText) {
       condition: condIdx !== -1 ? r[condIdx] : "",
       pricePkr: priceIdx !== -1 ? r[priceIdx] : 0,
       qty: qtyIdx !== -1 ? r[qtyIdx] : 0,
-      image: imgIdx !== -1 ? r[imgIdx] : "",
+      images: imgIdx !== -1 ? r[imgIdx] : "",
       description: descIdx !== -1 ? r[descIdx] : ""
     });
   }
@@ -305,7 +374,6 @@ async function loadProducts() {
       if (parsed.length > 0) {
         products = parsed;
         loaded = true;
-        livePillText.textContent = "LIVE SHEET";
       }
     } catch (err) {
       console.warn("Google Sheet load failed, falling back to stock.json:", err);
@@ -318,7 +386,6 @@ async function loadProducts() {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = await res.json();
       products = normalizeProductList(Array.isArray(json) ? json : []);
-      livePillText.textContent = "LIVE STOCK";
     } catch (err) {
       productGrid.innerHTML = "";
       emptyState.classList.remove("hidden");
@@ -413,10 +480,8 @@ function renderSeriesPills() {
 
 function getFilteredProducts() {
   const q = searchInput.value.trim().toLowerCase();
-  const inStockOnly = inStockOnlyEl.checked;
 
   const list = products.filter((p) => {
-    if (inStockOnly && p.qty <= 0) return false;
     const matchCat = activeCategory === "all" || p.catKey === activeCategory;
     const matchSeries = activeSeries === "all" || p.series.toLowerCase() === activeSeries.toLowerCase();
     const matchSearch =
@@ -424,14 +489,12 @@ function getFilteredProducts() {
       p.title.toLowerCase().includes(q) ||
       p.series.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q) ||
-      p.id.toLowerCase().includes(q);
+      p.description.toLowerCase().includes(q);
     return matchCat && matchSeries && matchSearch;
   });
 
   const sort = sortSelect.value;
   list.sort((a, b) => {
-    // Always keep available items before sold-out items
     const aAvail = a.qty > 0 ? 1 : 0;
     const bAvail = b.qty > 0 ? 1 : 0;
     if (bAvail !== aAvail) return bAvail - aAvail;
@@ -472,9 +535,10 @@ function render() {
         p.condition &&
         p.condition.toLowerCase() !== "in stock" &&
         p.condition.toLowerCase() !== "sold out";
+      const multiCount = p.images.length > 1 ? p.images.length : 0;
 
       return `
-        <article class="card ${isOut ? "sold-out" : ""}">
+        <article class="card ${isOut ? "sold-out" : ""}" data-open-id="${escapeHtml(p.id)}">
           <div class="card-img-wrap">
             <img
               src="${escapeHtml(p.image)}"
@@ -487,6 +551,7 @@ function render() {
               <span class="badge ${stockClass}">${stockLabel}</span>
             </div>
             ${showCondition ? `<span class="card-condition">${escapeHtml(p.condition)}</span>` : ""}
+            ${multiCount ? `<span class="multi-photo-badge">1/${multiCount}</span>` : ""}
           </div>
           <div class="card-body">
             <p class="card-series">${escapeHtml(p.series)}</p>
@@ -495,7 +560,6 @@ function render() {
             <div class="card-bottom">
               <div class="card-price-row">
                 <div class="card-price">${formatPkr(p.pricePkr)}</div>
-                <span class="card-id">${escapeHtml(p.id)}</span>
               </div>
               <button class="add-btn" data-add-id="${escapeHtml(p.id)}" ${isOut ? "disabled" : ""}>
                 ${isOut ? "Sold Out" : "Add to Cart"}
@@ -507,7 +571,6 @@ function render() {
     })
     .join("");
 
-  // Attach image fallback handlers cleanly
   productGrid.querySelectorAll("img").forEach((img) => {
     img.addEventListener("error", () => handleImgError(img));
   });
@@ -535,6 +598,95 @@ function renderPagination(totalPages) {
   paginationEl.innerHTML = parts.join("");
 }
 
+/* ---- Product Quick-View Lightbox Modal ---- */
+function openProductModal(id) {
+  const p = products.find((item) => item.id === id);
+  if (!p) return;
+
+  modalProduct = p;
+  modalImgIndex = 0;
+
+  const isOut = p.qty === 0;
+  const stockClass = isOut ? "badge-out" : p.qty === 1 ? "badge-low" : "badge-stock";
+  const stockLabel = isOut ? "Sold Out" : p.qty === 1 ? "Low Stock (1)" : `In Stock (${p.qty})`;
+  const showCondition =
+    p.condition &&
+    p.condition.toLowerCase() !== "in stock" &&
+    p.condition.toLowerCase() !== "sold out";
+
+  modalBadges.innerHTML = [
+    `<span class="badge">${escapeHtml(p.category)}</span>`,
+    `<span class="badge ${stockClass}">${stockLabel}</span>`,
+    showCondition ? `<span class="badge">${escapeHtml(p.condition)}</span>` : ""
+  ].join("");
+
+  modalSeries.textContent = p.series;
+  modalTitle.textContent = p.title;
+
+  if (p.description) {
+    modalDesc.textContent = p.description;
+    modalDesc.classList.remove("hidden");
+  } else {
+    modalDesc.textContent = "";
+    modalDesc.classList.add("hidden");
+  }
+
+  modalPrice.textContent = formatPkr(p.pricePkr);
+  modalAddBtn.disabled = isOut;
+  modalAddBtn.textContent = isOut ? "Sold Out" : "Add to Cart";
+
+  updateModalGallery();
+  productModal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+}
+
+function updateModalGallery() {
+  if (!modalProduct) return;
+  const imgs = modalProduct.images;
+  const raws = modalProduct.rawImages;
+  const total = imgs.length;
+
+  if (modalImgIndex >= total) modalImgIndex = 0;
+  if (modalImgIndex < 0) modalImgIndex = total - 1;
+
+  modalImg.dataset.triedRaw = "";
+  modalImg.dataset.rawSrc = raws[modalImgIndex] || "";
+  modalImg.onerror = () => handleImgError(modalImg);
+  modalImg.src = imgs[modalImgIndex];
+  modalImg.alt = `${modalProduct.title} (photo ${modalImgIndex + 1} of ${total})`;
+
+  const hasMultiple = total > 1;
+  modalPrevBtn.classList.toggle("hidden", !hasMultiple);
+  modalNextBtn.classList.toggle("hidden", !hasMultiple);
+  modalPhotoCount.classList.toggle("hidden", !hasMultiple);
+  modalDots.classList.toggle("hidden", !hasMultiple);
+
+  if (hasMultiple) {
+    modalPhotoCount.textContent = `${modalImgIndex + 1} / ${total}`;
+    modalDots.innerHTML = imgs
+      .map(
+        (_, i) =>
+          `<button class="modal-dot ${i === modalImgIndex ? "active" : ""}" data-dot-idx="${i}" role="tab" aria-selected="${i === modalImgIndex}" aria-label="View photo ${i + 1}"></button>`
+      )
+      .join("");
+  } else {
+    modalDots.innerHTML = "";
+  }
+}
+
+function stepModalPhoto(delta) {
+  if (!modalProduct || modalProduct.images.length <= 1) return;
+  modalImgIndex = (modalImgIndex + delta + modalProduct.images.length) % modalProduct.images.length;
+  updateModalGallery();
+}
+
+function closeProductModal() {
+  productModal.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+  modalProduct = null;
+}
+
+/* ---- Cart ---- */
 function saveCart() {
   try {
     localStorage.setItem("kaizokuo_cart", JSON.stringify(cart));
@@ -647,7 +799,7 @@ function buildOrderMessage() {
       if (!p) return "";
       const lineTotal = p.pricePkr * c.qty;
       subtotal += lineTotal;
-      return `- ${c.qty}x ${p.title} [${p.id}] (${formatPkr(lineTotal)})`;
+      return `- ${c.qty}x ${p.title} (${formatPkr(lineTotal)})`;
     })
     .filter(Boolean);
 
@@ -689,11 +841,58 @@ function showToast(msg) {
   }, 2600);
 }
 
-// Event Listeners (event delegation for safety & speed with 200+ items)
+/* ---- Event Listeners ---- */
 productGrid.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-add-id]");
-  if (!btn || btn.disabled) return;
-  addToCart(btn.dataset.addId);
+  const addBtn = e.target.closest("[data-add-id]");
+  if (addBtn) {
+    if (!addBtn.disabled) addToCart(addBtn.dataset.addId);
+    return;
+  }
+  const card = e.target.closest("[data-open-id]");
+  if (card) {
+    openProductModal(card.dataset.openId);
+  }
+});
+
+modalCloseBtn.addEventListener("click", closeProductModal);
+productModal.addEventListener("click", (e) => {
+  if (e.target === productModal) closeProductModal();
+});
+modalPrevBtn.addEventListener("click", () => stepModalPhoto(-1));
+modalNextBtn.addEventListener("click", () => stepModalPhoto(1));
+modalDots.addEventListener("click", (e) => {
+  const dot = e.target.closest("[data-dot-idx]");
+  if (!dot) return;
+  modalImgIndex = parseInt(dot.dataset.dotIdx, 10) || 0;
+  updateModalGallery();
+});
+modalAddBtn.addEventListener("click", () => {
+  if (!modalProduct || modalProduct.qty <= 0) return;
+  const id = modalProduct.id;
+  closeProductModal();
+  addToCart(id);
+});
+
+// Touch swipe support on mobile gallery
+modalGallery.addEventListener("touchstart", (e) => {
+  if (e.touches && e.touches.length === 1) {
+    touchStartX = e.touches[0].clientX;
+  }
+}, { passive: true });
+modalGallery.addEventListener("touchend", (e) => {
+  if (!e.changedTouches || e.changedTouches.length === 0) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) >= 40) {
+    stepModalPhoto(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+// Keyboard controls when modal is open
+document.addEventListener("keydown", (e) => {
+  if (productModal.classList.contains("hidden")) return;
+  if (e.key === "Escape") closeProductModal();
+  if (e.key === "ArrowLeft") stepModalPhoto(-1);
+  if (e.key === "ArrowRight") stepModalPhoto(1);
 });
 
 paginationEl.addEventListener("click", (e) => {
@@ -747,16 +946,10 @@ sortSelect.addEventListener("change", () => {
   render();
 });
 
-inStockOnlyEl.addEventListener("change", () => {
-  currentPage = 1;
-  render();
-});
-
 resetFiltersBtn.addEventListener("click", () => {
   searchInput.value = "";
   activeCategory = "all";
   activeSeries = "all";
-  inStockOnlyEl.checked = false;
   sortSelect.value = "featured";
   currentPage = 1;
   renderCategoryTabs();
