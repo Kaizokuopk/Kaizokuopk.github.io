@@ -512,7 +512,6 @@ function getFilteredProducts() {
 
     if (sort === "low") return a.pricePkr - b.pricePkr || a.idx - b.idx;
     if (sort === "high") return b.pricePkr - a.pricePkr || a.idx - b.idx;
-    if (sort === "stock") return b.qty - a.qty || a.idx - b.idx;
     return a.idx - b.idx;
   });
 
