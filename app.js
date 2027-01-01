@@ -107,11 +107,34 @@ function formatPkr(num) {
   return "PKR " + Math.round(n).toLocaleString("en-PK");
 }
 
-function parsePrice(val) {
-  if (typeof val === "number") return Number.isFinite(val) ? val : 0;
-  const cleaned = String(val ?? "").replace(/[^0-9.]/g, "");
+function parsePriceInfo(val) {
+  if (typeof val === "number") {
+    const n = Number.isFinite(val) ? val : 0;
+    return { min: n, max: n, isRange: false };
+  }
+  const s = String(val ?? "").trim();
+  const rangeMatch = s.match(/([\d,]+)\s*[-–—to]+\s*([\d,]+)/i);
+  if (rangeMatch) {
+    const a = parseFloat(rangeMatch[1].replace(/,/g, ""));
+    const b = parseFloat(rangeMatch[2].replace(/,/g, ""));
+    if (Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0) {
+      const min = Math.min(a, b);
+      const max = Math.max(a, b);
+      return { min, max, isRange: min !== max };
+    }
+  }
+  const cleaned = s.replace(/[^0-9.]/g, "");
   const num = parseFloat(cleaned);
-  return Number.isFinite(num) ? num : 0;
+  const n = Number.isFinite(num) ? num : 0;
+  return { min: n, max: n, isRange: false };
+}
+
+function formatPriceDisplay(p) {
+  if (!p || p.pricePkr <= 0) return "Ask Price";
+  if (p.isRange && p.maxPricePkr > p.pricePkr) {
+    return `PKR ${Math.round(p.pricePkr).toLocaleString("en-PK")} – ${Math.round(p.maxPricePkr).toLocaleString("en-PK")}`;
+  }
+  return formatPkr(p.pricePkr);
 }
 
 function parseQty(val) {
@@ -304,7 +327,7 @@ function normalizeProductList(rawItems) {
       const series = String(item.series ?? "").trim() || "Other";
       const condition = String(item.condition ?? "").trim();
       const description = String(item.description ?? "").trim();
-      const pricePkr = parsePrice(item.pricePkr);
+      const priceInfo = parsePriceInfo(item.pricePkr);
       const qty = parseQty(item.qty);
       const media = parseImageList(item);
 
@@ -317,7 +340,9 @@ function normalizeProductList(rawItems) {
         series,
         condition,
         description,
-        pricePkr,
+        pricePkr: priceInfo.min,
+        maxPricePkr: priceInfo.max,
+        isRange: priceInfo.isRange,
         qty,
         images: media.map((m) => m.url),
         rawImages: media.map((m) => m.raw),
@@ -511,7 +536,7 @@ function getFilteredProducts() {
     if (bAvail !== aAvail) return bAvail - aAvail;
 
     if (sort === "low") return a.pricePkr - b.pricePkr || a.idx - b.idx;
-    if (sort === "high") return b.pricePkr - a.pricePkr || a.idx - b.idx;
+    if (sort === "high") return (b.maxPricePkr || b.pricePkr) - (a.maxPricePkr || a.pricePkr) || a.idx - b.idx;
     return a.idx - b.idx;
   });
 
@@ -568,7 +593,7 @@ function render() {
             <h3 class="card-title">${escapeHtml(p.title)}</h3>
             <div class="card-bottom">
               <div class="card-price-row">
-                <div class="card-price">${formatPkr(p.pricePkr)}</div>
+                <div class="card-price">${formatPriceDisplay(p)}</div>
               </div>
               <button class="add-btn" data-add-id="${escapeHtml(p.id)}" ${isOut ? "disabled" : ""}>
                 ${isOut ? "Sold Out" : "Add to Cart"}
@@ -640,7 +665,7 @@ function openProductModal(id) {
     modalDesc.classList.add("hidden");
   }
 
-  modalPrice.textContent = formatPkr(p.pricePkr);
+  modalPrice.textContent = formatPriceDisplay(p);
   modalAddBtn.disabled = isOut;
   modalAddBtn.textContent = isOut ? "Sold Out" : "Add to Cart";
 
@@ -767,6 +792,7 @@ function renderCart() {
       if (!p) return "";
       const lineTotal = p.pricePkr * c.qty;
       subtotal += lineTotal;
+      const priceLabel = p.isRange ? `from ${formatPkr(lineTotal)}` : formatPkr(lineTotal);
       return `
         <div class="cart-item">
           <img
@@ -782,7 +808,7 @@ function renderCart() {
                 <span>${c.qty}</span>
                 <button data-qty-id="${escapeHtml(p.id)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
               </div>
-              <span class="cart-item-price">${formatPkr(lineTotal)}</span>
+              <span class="cart-item-price">${priceLabel}</span>
             </div>
           </div>
           <button class="remove-btn" data-remove-id="${escapeHtml(p.id)}" title="Remove" aria-label="Remove item">&times;</button>
@@ -808,7 +834,8 @@ function buildOrderMessage() {
       if (!p) return "";
       const lineTotal = p.pricePkr * c.qty;
       subtotal += lineTotal;
-      return `- ${c.qty}x ${p.title} (${formatPkr(lineTotal)})`;
+      const linePrice = p.isRange ? `from ${formatPkr(lineTotal)} — confirm selection in DM` : formatPkr(lineTotal);
+      return `- ${c.qty}x ${p.title} (${linePrice})`;
     })
     .filter(Boolean);
 

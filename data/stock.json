@@ -173,7 +173,7 @@
         "title":  "Gojo figures ( all originals , no box)",
         "series":  "Jujutsu Kaisen",
         "condition":  "In Stock",
-        "pricePkr":  3750,
+        "pricePkr":  "3750-4250",
         "qty":  1,
         "images":  [
                        "images/ig-12-1.jpg",
@@ -181,7 +181,7 @@
                        "images/ig-12-3.jpg",
                        "images/ig-12-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Qposket Gojo: PKR 3,750\nTaito Gojo: PKR 4,250\n(Sega Luminasta Gojo sold)"
     },
     {
         "category":  "Figures",
@@ -200,7 +200,7 @@
         "title":  "One piece manga volumes",
         "series":  "One Piece",
         "condition":  "In Stock",
-        "pricePkr":  1750,
+        "pricePkr":  "1750-2250",
         "qty":  1,
         "images":  [
                        "images/ig-14-1.jpg",
@@ -208,14 +208,14 @@
                        "images/ig-14-3.jpg",
                        "images/ig-14-4.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 1,750–2,250 per volume"
     },
     {
         "category":  "Manga",
         "title":  "Demon slayer manga volumes",
         "series":  "Demon Slayer",
         "condition":  "In Stock",
-        "pricePkr":  1650,
+        "pricePkr":  "1650-2250",
         "qty":  1,
         "images":  [
                        "images/ig-15-1.jpg",
@@ -224,7 +224,7 @@
                        "images/ig-15-4.jpg",
                        "images/ig-15-5.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 1,650–2,250 per volume\nVols 1, 19, 20, 23 sold"
     },
     {
         "category":  "Figures",
@@ -1055,7 +1055,7 @@
                        "images/ig-75-2.jpg",
                        "images/ig-75-3.jpg"
                    ],
-        "description":  ""
+        "description":  "Only Yuji available"
     },
     {
         "category":  "Plushies",
@@ -1134,7 +1134,7 @@
                        "images/ig-80-5.jpg",
                        "images/ig-80-6.jpg"
                    ],
-        "description":  ""
+        "description":  "9/10 condition"
     },
     {
         "category":  "Manga",
@@ -1163,7 +1163,7 @@
                        "images/ig-82-2.jpg",
                        "images/ig-82-3.jpg"
                    ],
-        "description":  ""
+        "description":  "8.5/10 condition"
     },
     {
         "category":  "Manga",
@@ -1179,7 +1179,7 @@
                        "images/ig-83-4.jpg",
                        "images/ig-83-5.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 1,850 each (not selling Vol 1 separately)"
     },
     {
         "category":  "Manga",
@@ -1201,7 +1201,7 @@
                        "images/ig-84-10.jpg",
                        "images/ig-84-11.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 2,000 each (not selling Vol 1 separately)"
     },
     {
         "category":  "Manga",
@@ -1217,7 +1217,7 @@
                        "images/ig-85-4.jpg",
                        "images/ig-85-5.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 2,000 each (not selling Vol 1 separately)"
     },
     {
         "category":  "Manga",
@@ -1262,7 +1262,7 @@
                        "images/ig-88-2.jpg",
                        "images/ig-88-3.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 1,850 each (not selling Vol 1 separately)"
     },
     {
         "category":  "Manga",
@@ -1278,7 +1278,7 @@
                        "images/ig-89-4.jpg",
                        "images/ig-89-5.jpg"
                    ],
-        "description":  ""
+        "description":  "8/10 condition"
     },
     {
         "category":  "Figures",
@@ -1367,16 +1367,16 @@
     },
     {
         "category":  "Figures",
-        "title":  "Mini Hollow knight figure",
+        "title":  "Hollow Knight Quirrel \u0026 Hornet Figures",
         "series":  "Hollow Knight",
         "condition":  "In Stock",
-        "pricePkr":  1300,
+        "pricePkr":  "1200-1500",
         "qty":  1,
         "images":  [
                        "images/ig-96-1.jpg",
                        "images/ig-96-2.jpg"
                    ],
-        "description":  ""
+        "description":  "Quirrel: PKR 1,200\nHornet: PKR 1,500\n(Mini Hollow Knight sold)"
     },
     {
         "category":  "Figures",
@@ -1462,7 +1462,7 @@
                        "images/ig-102-3.jpg",
                        "images/ig-102-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Only Dabi available"
     },
     {
         "category":  "Figures",
@@ -1647,14 +1647,14 @@
         "title":  "Fairy Tail boxset",
         "series":  "Fairy Tail",
         "condition":  "In Stock",
-        "pricePkr":  13000,
+        "pricePkr":  "1500-13000",
         "qty":  1,
         "images":  [
                        "images/ig-116-1.jpg",
                        "images/ig-116-2.jpg",
                        "images/ig-116-3.jpg"
                    ],
-        "description":  ""
+        "description":  "Full 10-vol boxset: PKR 13,000\nSeparate vols: PKR 1,500 each (minimum 4+ vols)"
     },
     {
         "category":  "Figures",
@@ -2011,7 +2011,7 @@
         "title":  "Chainsaw man volumes",
         "series":  "Chainsaw Man",
         "condition":  "Brand New",
-        "pricePkr":  2100,
+        "pricePkr":  "1750-2100",
         "qty":  1,
         "images":  [
                        "images/ig-142-1.jpg",
@@ -2024,14 +2024,14 @@
                        "images/ig-142-8.jpg",
                        "images/ig-142-9.jpg"
                    ],
-        "description":  ""
+        "description":  "New vols: PKR 2,100 each\nVol 3 (used): PKR 1,750\n(Vols 1, 10, 11 sold)"
     },
     {
         "category":  "Manga",
         "title":  "Bleach omnibus",
         "series":  "Bleach",
         "condition":  "In Stock",
-        "pricePkr":  2850,
+        "pricePkr":  "2850-3250",
         "qty":  1,
         "images":  [
                        "images/ig-143-1.jpg",
@@ -2039,7 +2039,7 @@
                        "images/ig-143-3.jpg",
                        "images/ig-143-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Vol 16-17-18: PKR 2,850\nVol 1-2-3: PKR 3,250"
     },
     {
         "category":  "Manga",
@@ -2054,7 +2054,7 @@
                        "images/ig-144-3.jpg",
                        "images/ig-144-4.jpg"
                    ],
-        "description":  ""
+        "description":  "New, very slight spine damage"
     },
     {
         "category":  "Figures",
@@ -2232,7 +2232,7 @@
                        "images/ig-157-2.jpg",
                        "images/ig-157-3.jpg"
                    ],
-        "description":  ""
+        "description":  "9/10 condition"
     },
     {
         "category":  "Figures",
@@ -2262,10 +2262,10 @@
     },
     {
         "category":  "Figures",
-        "title":  "Mini Hollow Knight Figure",
+        "title":  "Hollow Knight Quirrel \u0026 Hornet Figures",
         "series":  "Hollow Knight",
         "condition":  "In Stock",
-        "pricePkr":  800,
+        "pricePkr":  "1200-1500",
         "qty":  1,
         "images":  [
                        "images/ig-160-1.jpg",
@@ -2273,7 +2273,7 @@
                        "images/ig-160-3.jpg",
                        "images/ig-160-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Quirrel: PKR 1,200\nHornet: PKR 1,500\n(Mini Hollow Knight sold)"
     },
     {
         "category":  "Figures",
@@ -2301,7 +2301,7 @@
                        "images/ig-162-3.jpg",
                        "images/ig-162-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Only Rei Ayanami available"
     },
     {
         "category":  "Manga",
@@ -2348,7 +2348,7 @@
                        "images/ig-165-3.jpg",
                        "images/ig-165-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Yellowed"
     },
     {
         "category":  "Manga",
@@ -2365,7 +2365,7 @@
                        "images/ig-166-5.jpg",
                        "images/ig-166-6.jpg"
                    ],
-        "description":  ""
+        "description":  "Slightly damaged from the top"
     },
     {
         "category":  "Figures",
@@ -2394,7 +2394,7 @@
                        "images/ig-168-3.jpg",
                        "images/ig-168-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Only Broly available"
     },
     {
         "category":  "Plushies",
@@ -2522,11 +2522,11 @@
         "description":  ""
     },
     {
-        "category":  "Funko",
-        "title":  "Katsuki bakugou A tier figpin and funko",
+        "category":  "Merch",
+        "title":  "Katsuki Bakugo A-Tier FiGPiN",
         "series":  "My Hero Academia",
         "condition":  "In Stock",
-        "pricePkr":  2000,
+        "pricePkr":  1000,
         "qty":  1,
         "images":  [
                        "images/ig-177-1.jpg",
@@ -2534,7 +2534,7 @@
                        "images/ig-177-3.jpg",
                        "images/ig-177-4.jpg"
                    ],
-        "description":  ""
+        "description":  "Only the FiGPiN is available (Funko sold)"
     },
     {
         "category":  "Figures",
