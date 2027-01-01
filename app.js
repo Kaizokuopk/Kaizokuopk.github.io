@@ -4,7 +4,7 @@ const CONFIG = {
   SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/1bVUyTSfUOGm9mB1ROm0xnyIuQ3d5o2DXsM2-Tm7elG4/gviz/tq?tqx=out:csv&sheet=Inventory",
   FALLBACK_JSON_URL: "data/stock.json",
   DELIVERY_CHARGE: 350,
-  ITEMS_PER_PAGE: 24,
+  ITEMS_PER_PAGE: 25,
   IG_HANDLE: "kaizokuo.pk",
   DEFAULT_CATEGORIES: ["Manga", "Figures", "Funko", "Merch", "Plushies"]
 };
