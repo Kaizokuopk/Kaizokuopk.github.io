@@ -44,6 +44,7 @@ let toastTimer = null;
 // Modal state
 let modalProduct = null;
 let modalImgIndex = 0;
+let modalSelectedVariants = new Set();
 let touchStartX = 0;
 
 // DOM refs
@@ -83,6 +84,8 @@ const modalBadges = document.getElementById("modalBadges");
 const modalSeries = document.getElementById("modalSeries");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
+const modalVariants = document.getElementById("modalVariants");
+const modalSelectedSummary = document.getElementById("modalSelectedSummary");
 const modalPrice = document.getElementById("modalPrice");
 const modalAddBtn = document.getElementById("modalAddBtn");
 
@@ -302,6 +305,46 @@ function findColumnIndex(headers, candidates) {
   return -1;
 }
 
+function parseVariants(raw) {
+  if (!raw) return [];
+  const list = [];
+  const addEntry = (label, priceRaw, qtyRaw) => {
+    const cleanLabel = String(label ?? "").trim();
+    if (!cleanLabel) return;
+    const isSold = /\bsold\b/i.test(cleanLabel) || qtyRaw === 0 || String(qtyRaw).trim() === "0";
+    const strippedLabel = cleanLabel.replace(/\(\s*sold\s*\)/gi, "").trim();
+    const p = parsePriceInfo(priceRaw).min;
+    if (!strippedLabel) return;
+    list.push({
+      label: strippedLabel,
+      pricePkr: p,
+      qty: isSold ? 0 : (parseQty(qtyRaw ?? 1) || 1)
+    });
+  };
+
+  if (Array.isArray(raw)) {
+    raw.forEach((v) => {
+      if (v && typeof v === "object") {
+        addEntry(v.label || v.name, v.pricePkr ?? v.price, v.qty ?? 1);
+      }
+    });
+  } else if (typeof raw === "string") {
+    raw.split(/[,|\n]+/).forEach((part) => {
+      const s = part.trim();
+      if (!s) return;
+      const m = s.match(/^(.+?)\s*[:=\-]\s*([\d,]+)(.*)$/);
+      if (m) {
+        const label = m[1].trim();
+        const price = m[2];
+        const extra = m[3] || "";
+        const isSold = /\bsold\b/i.test(extra) || /\bsold\b/i.test(label);
+        addEntry(label, price, isSold ? 0 : 1);
+      }
+    });
+  }
+  return list;
+}
+
 function normalizeProductList(rawItems) {
   const usedIds = new Map();
   return rawItems
@@ -327,8 +370,21 @@ function normalizeProductList(rawItems) {
       const series = String(item.series ?? "").trim() || "Other";
       const condition = String(item.condition ?? "").trim();
       const description = String(item.description ?? "").trim();
-      const priceInfo = parsePriceInfo(item.pricePkr);
-      const qty = parseQty(item.qty);
+      const variants = parseVariants(item.variants);
+      let priceInfo = parsePriceInfo(item.pricePkr);
+
+      const availVars = variants.filter((v) => v.qty > 0 && v.pricePkr > 0);
+      const pricedVars = availVars.length > 0 ? availVars : variants.filter((v) => v.pricePkr > 0);
+      if (pricedVars.length > 0) {
+        const prices = pricedVars.map((v) => v.pricePkr);
+        const minV = Math.min(...prices);
+        const maxV = Math.max(...prices);
+        priceInfo = { min: minV, max: maxV, isRange: minV !== maxV };
+      }
+
+      const qty = variants.length > 0
+        ? variants.reduce((sum, v) => sum + v.qty, 0)
+        : parseQty(item.qty);
       const media = parseImageList(item);
 
       return {
@@ -340,6 +396,7 @@ function normalizeProductList(rawItems) {
         series,
         condition,
         description,
+        variants,
         pricePkr: priceInfo.min,
         maxPricePkr: priceInfo.max,
         isRange: priceInfo.isRange,
@@ -367,6 +424,7 @@ function parseProductsFromCSV(csvText) {
   const qtyIdx = findColumnIndex(headers, ["qty", "stock", "quantity", "count", "available"]);
   const imgIdx = findColumnIndex(headers, ["images", "photos", "image", "photo", "img", "image url", "photo url"]);
   const descIdx = findColumnIndex(headers, ["description", "notes", "desc", "details", "note"]);
+  const varIdx = findColumnIndex(headers, ["variants", "options", "volumes", "vols", "choices"]);
 
   const items = [];
   for (let i = 1; i < rows.length; i++) {
@@ -382,7 +440,8 @@ function parseProductsFromCSV(csvText) {
       pricePkr: priceIdx !== -1 ? r[priceIdx] : 0,
       qty: qtyIdx !== -1 ? r[qtyIdx] : 0,
       images: imgIdx !== -1 ? r[imgIdx] : "",
-      description: descIdx !== -1 ? r[descIdx] : ""
+      description: descIdx !== -1 ? r[descIdx] : "",
+      variants: varIdx !== -1 ? r[varIdx] : ""
     });
   }
   return normalizeProductList(items);
@@ -434,9 +493,9 @@ async function loadProducts() {
   // Prune cart items that no longer exist or are sold out
   cart = cart
     .map((c) => {
-      const p = products.find((prod) => prod.id === c.id);
-      if (!p || p.qty <= 0) return null;
-      return { id: c.id, qty: Math.min(c.qty, p.qty) };
+      const resolved = resolveCartEntry(c);
+      if (!resolved || resolved.maxQty <= 0) return null;
+      return { id: c.id, qty: Math.min(c.qty, resolved.maxQty) };
     })
     .filter(Boolean);
   saveCart();
@@ -595,9 +654,13 @@ function render() {
               <div class="card-price-row">
                 <div class="card-price">${formatPriceDisplay(p)}</div>
               </div>
-              <button class="add-btn" data-add-id="${escapeHtml(p.id)}" ${isOut ? "disabled" : ""}>
-                ${isOut ? "Sold Out" : "Add to Cart"}
-              </button>
+              ${
+                p.variants.length > 0 && !isOut
+                  ? `<button class="add-btn" data-open-btn="${escapeHtml(p.id)}">Choose Option</button>`
+                  : `<button class="add-btn" data-add-id="${escapeHtml(p.id)}" ${isOut ? "disabled" : ""}>
+                      ${isOut ? "Sold Out" : "Add to Cart"}
+                    </button>`
+              }
             </div>
           </div>
         </article>
@@ -639,6 +702,7 @@ function openProductModal(id) {
 
   modalProduct = p;
   modalImgIndex = 0;
+  modalSelectedVariants = new Set();
 
   const isOut = p.qty === 0;
   const stockClass = isOut ? "badge-out" : p.qty === 1 ? "badge-low" : "badge-stock";
@@ -665,13 +729,67 @@ function openProductModal(id) {
     modalDesc.classList.add("hidden");
   }
 
-  modalPrice.textContent = formatPriceDisplay(p);
-  modalAddBtn.disabled = isOut;
-  modalAddBtn.textContent = isOut ? "Sold Out" : "Add to Cart";
-
+  renderModalVariants();
   updateModalGallery();
   productModal.classList.remove("hidden");
   document.body.classList.add("modal-open");
+}
+
+function renderModalVariants() {
+  if (!modalProduct) return;
+  const p = modalProduct;
+  const isOut = p.qty === 0;
+  const vars = p.variants || [];
+
+  if (vars.length === 0) {
+    modalVariants.innerHTML = "";
+    modalVariants.classList.add("hidden");
+    modalSelectedSummary.classList.add("hidden");
+    modalPrice.textContent = formatPriceDisplay(p);
+    modalAddBtn.disabled = isOut;
+    modalAddBtn.textContent = isOut ? "Sold Out" : "Add to Cart";
+    return;
+  }
+
+  modalVariants.classList.remove("hidden");
+  modalVariants.innerHTML = `
+    <div class="variants-label">Tap option(s) to select:</div>
+    <div class="variants-grid">
+      ${vars
+        .map((v) => {
+          const vSold = v.qty <= 0;
+          const isSel = !vSold && modalSelectedVariants.has(v.label);
+          return `
+            <button
+              type="button"
+              class="variant-chip ${isSel ? "selected" : ""}"
+              data-var-label="${escapeHtml(v.label)}"
+              ${vSold ? "disabled" : ""}
+            >
+              <span class="variant-chip-name">${escapeHtml(v.label)}</span>
+              <span class="variant-chip-price">${vSold ? "Sold" : formatPkr(v.pricePkr)}</span>
+            </button>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+
+  const selectedList = vars.filter((v) => v.qty > 0 && modalSelectedVariants.has(v.label));
+  if (selectedList.length === 0) {
+    modalSelectedSummary.textContent = "Select at least 1 option above";
+    modalSelectedSummary.classList.remove("hidden");
+    modalPrice.textContent = formatPriceDisplay(p);
+    modalAddBtn.disabled = true;
+    modalAddBtn.textContent = isOut ? "Sold Out" : "Select Option(s)";
+  } else {
+    const sum = selectedList.reduce((acc, v) => acc + v.pricePkr, 0);
+    modalSelectedSummary.textContent = `${selectedList.length} selected (${selectedList.map((v) => v.label).join(", ")})`;
+    modalSelectedSummary.classList.remove("hidden");
+    modalPrice.textContent = formatPkr(sum);
+    modalAddBtn.disabled = false;
+    modalAddBtn.textContent = `Add ${selectedList.length} to Cart`;
+  }
 }
 
 function updateModalGallery() {
@@ -729,35 +847,64 @@ function saveCart() {
   }
 }
 
-function addToCart(id) {
-  const product = products.find((p) => p.id === id);
-  if (!product || product.qty <= 0) return;
-  const existing = cart.find((item) => item.id === id);
+function resolveCartEntry(cartItem) {
+  const rawId = String(cartItem.id || "");
+  const sepIdx = rawId.indexOf("::");
+  if (sepIdx !== -1) {
+    const prodId = rawId.slice(0, sepIdx);
+    const varLabel = rawId.slice(sepIdx + 2);
+    const p = products.find((prod) => prod.id === prodId);
+    if (!p) return null;
+    const v = (p.variants || []).find((vr) => vr.label === varLabel);
+    if (!v) return null;
+    return {
+      product: p,
+      displayTitle: `${p.title} — ${v.label}`,
+      unitPrice: v.pricePkr,
+      maxQty: v.qty,
+      isRange: false
+    };
+  }
+  const p = products.find((prod) => prod.id === rawId);
+  if (!p) return null;
+  return {
+    product: p,
+    displayTitle: p.title,
+    unitPrice: p.pricePkr,
+    maxQty: p.qty,
+    isRange: p.isRange
+  };
+}
+
+function addToCart(cartId) {
+  const resolved = resolveCartEntry({ id: cartId });
+  if (!resolved || resolved.maxQty <= 0) return;
+  const existing = cart.find((item) => item.id === cartId);
   if (existing) {
-    if (existing.qty < product.qty) {
+    if (existing.qty < resolved.maxQty) {
       existing.qty += 1;
     } else {
-      showToast(`Max available stock (${product.qty}) already in cart.`);
+      showToast(`Max available stock (${resolved.maxQty}) already in cart.`);
       return;
     }
   } else {
-    cart.push({ id: product.id, qty: 1 });
+    cart.push({ id: cartId, qty: 1 });
   }
   saveCart();
   cartDrawer.classList.remove("closed");
   renderCart();
 }
 
-function updateCartQty(id, delta) {
-  const item = cart.find((c) => c.id === id);
-  const product = products.find((p) => p.id === id);
-  if (!item || !product) return;
+function updateCartQty(cartId, delta) {
+  const item = cart.find((c) => c.id === cartId);
+  const resolved = resolveCartEntry({ id: cartId });
+  if (!item || !resolved) return;
   item.qty += delta;
   if (item.qty <= 0) {
-    cart = cart.filter((c) => c.id !== id);
-  } else if (item.qty > product.qty) {
-    item.qty = product.qty;
-    showToast(`Only ${product.qty} in stock.`);
+    cart = cart.filter((c) => c.id !== cartId);
+  } else if (item.qty > resolved.maxQty) {
+    item.qty = resolved.maxQty;
+    showToast(`Only ${resolved.maxQty} in stock.`);
   }
   saveCart();
   renderCart();
@@ -788,30 +935,31 @@ function renderCart() {
   let subtotal = 0;
   cartItemsEl.innerHTML = cart
     .map((c) => {
-      const p = products.find((prod) => prod.id === c.id);
-      if (!p) return "";
-      const lineTotal = p.pricePkr * c.qty;
+      const resolved = resolveCartEntry(c);
+      if (!resolved) return "";
+      const p = resolved.product;
+      const lineTotal = resolved.unitPrice * c.qty;
       subtotal += lineTotal;
-      const priceLabel = p.isRange ? `from ${formatPkr(lineTotal)}` : formatPkr(lineTotal);
+      const priceLabel = resolved.isRange ? `from ${formatPkr(lineTotal)}` : formatPkr(lineTotal);
       return `
         <div class="cart-item">
           <img
             src="${escapeHtml(p.image)}"
             data-raw-src="${escapeHtml(p.rawImage)}"
-            alt="${escapeHtml(p.title)}"
+            alt="${escapeHtml(resolved.displayTitle)}"
           />
           <div class="cart-item-info">
-            <div class="cart-item-title" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</div>
+            <div class="cart-item-title" title="${escapeHtml(resolved.displayTitle)}">${escapeHtml(resolved.displayTitle)}</div>
             <div class="cart-item-bottom">
               <div class="qty-ctrl">
-                <button data-qty-id="${escapeHtml(p.id)}" data-qty-delta="-1" aria-label="Decrease quantity">−</button>
+                <button data-qty-id="${escapeHtml(c.id)}" data-qty-delta="-1" aria-label="Decrease quantity">−</button>
                 <span>${c.qty}</span>
-                <button data-qty-id="${escapeHtml(p.id)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
+                <button data-qty-id="${escapeHtml(c.id)}" data-qty-delta="1" aria-label="Increase quantity">+</button>
               </div>
               <span class="cart-item-price">${priceLabel}</span>
             </div>
           </div>
-          <button class="remove-btn" data-remove-id="${escapeHtml(p.id)}" title="Remove" aria-label="Remove item">&times;</button>
+          <button class="remove-btn" data-remove-id="${escapeHtml(c.id)}" title="Remove" aria-label="Remove item">&times;</button>
         </div>
       `;
     })
@@ -830,12 +978,12 @@ function buildOrderMessage() {
   let subtotal = 0;
   const lines = cart
     .map((c) => {
-      const p = products.find((prod) => prod.id === c.id);
-      if (!p) return "";
-      const lineTotal = p.pricePkr * c.qty;
+      const resolved = resolveCartEntry(c);
+      if (!resolved) return "";
+      const lineTotal = resolved.unitPrice * c.qty;
       subtotal += lineTotal;
-      const linePrice = p.isRange ? `from ${formatPkr(lineTotal)} — confirm selection in DM` : formatPkr(lineTotal);
-      return `- ${c.qty}x ${p.title} (${linePrice})`;
+      const linePrice = resolved.isRange ? `from ${formatPkr(lineTotal)} — confirm selection in DM` : formatPkr(lineTotal);
+      return `- ${c.qty}x ${resolved.displayTitle} (${linePrice})`;
     })
     .filter(Boolean);
 
@@ -902,9 +1050,27 @@ modalDots.addEventListener("click", (e) => {
   modalImgIndex = parseInt(dot.dataset.dotIdx, 10) || 0;
   updateModalGallery();
 });
+modalVariants.addEventListener("click", (e) => {
+  const chip = e.target.closest("[data-var-label]");
+  if (!chip || chip.disabled) return;
+  const lbl = chip.dataset.varLabel;
+  if (modalSelectedVariants.has(lbl)) modalSelectedVariants.delete(lbl);
+  else modalSelectedVariants.add(lbl);
+  renderModalVariants();
+});
+
 modalAddBtn.addEventListener("click", () => {
   if (!modalProduct || modalProduct.qty <= 0) return;
-  const id = modalProduct.id;
+  const p = modalProduct;
+  const vars = p.variants || [];
+  if (vars.length > 0) {
+    const chosen = vars.filter((v) => v.qty > 0 && modalSelectedVariants.has(v.label));
+    if (chosen.length === 0) return;
+    chosen.forEach((v) => addToCart(`${p.id}::${v.label}`));
+    closeProductModal();
+    return;
+  }
+  const id = p.id;
   closeProductModal();
   addToCart(id);
 });
