@@ -2486,11 +2486,11 @@
     },
     {
         "category":  "Manga",
-        "title":  "Re:Zero light novels",
+        "title":  "Re:Zero Light Novels (Vol. 1, 9, 10, 14)",
         "series":  "Re:Zero",
         "condition":  "In Stock",
         "pricePkr":  3250,
-        "qty":  1,
+        "qty":  4,
         "images":  [
                        "images/ig-175-1.jpg",
                        "images/ig-175-2.jpg",
@@ -2498,7 +2498,8 @@
                        "images/ig-175-4.jpg",
                        "images/ig-175-5.jpg"
                    ],
-        "description":  ""
+        "description":  "PKR 3,250 each",
+        "variants":  "Vol 1: 3250, Vol 9: 3250, Vol 10: 3250, Vol 14: 3250"
     },
     {
         "category":  "Manga",
@@ -2626,6 +2627,433 @@
                        "images/ig-184-1.jpg",
                        "images/ig-184-2.jpg",
                        "images/ig-184-3.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Thousand Autumns Vol. 2",
+        "series":  "Thousand Autumns",
+        "condition":  "In Stock",
+        "pricePkr":  4500,
+        "qty":  1,
+        "images":  [
+                       "images/s1-01-1.jpg",
+                       "images/s1-01-2.jpg",
+                       "images/s1-01-3.jpg",
+                       "images/s1-01-4.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Witch Hat Atelier Vol. 1",
+        "series":  "Witch Hat Atelier",
+        "condition":  "In Stock",
+        "pricePkr":  2250,
+        "qty":  1,
+        "images":  [
+                       "images/s1-02-1.jpg",
+                       "images/s1-02-2.jpg",
+                       "images/s1-02-3.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Sword Art Online: Alicization Light Novels (Vol. 12, 14)",
+        "series":  "Sword Art Online",
+        "condition":  "In Stock",
+        "pricePkr":  2750,
+        "qty":  2,
+        "images":  [
+                       "images/s1-03-1.jpg",
+                       "images/s1-03-2.jpg",
+                       "images/s1-03-3.jpg",
+                       "images/s1-03-4.jpg",
+                       "images/s1-03-5.jpg"
+                   ],
+        "description":  "PKR 2,750 each",
+        "variants":  "Vol 12: 2750, Vol 14: 2750"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Classroom of the Elite: Year 2 Light Novels (Vol. 1, 4, 6)",
+        "series":  "Classroom of the Elite",
+        "condition":  "In Stock",
+        "pricePkr":  3250,
+        "qty":  3,
+        "images":  [
+                       "images/s1-04-1.jpg",
+                       "images/s1-04-2.jpg",
+                       "images/s1-04-3.jpg",
+                       "images/s1-04-4.jpg",
+                       "images/s1-04-5.jpg"
+                   ],
+        "description":  "PKR 3,250 each",
+        "variants":  "Vol 1: 3250, Vol 4: 3250, Vol 6: 3250"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Bungo Stray Dogs (Vol. 3, 7)",
+        "series":  "Bungo Stray Dogs",
+        "condition":  "In Stock",
+        "pricePkr":  2750,
+        "qty":  2,
+        "images":  [
+                       "images/s1-05-1.jpg",
+                       "images/s1-05-2.jpg",
+                       "images/s1-05-3.jpg",
+                       "images/s1-05-4.jpg",
+                       "images/s1-05-5.jpg"
+                   ],
+        "description":  "PKR 2,750 each",
+        "variants":  "Vol 3: 2750, Vol 7: 2750"
+    },
+    {
+        "category":  "Manga",
+        "title":  "your name. Vol. 3",
+        "series":  "your name.",
+        "condition":  "In Stock",
+        "pricePkr":  2500,
+        "qty":  1,
+        "images":  [
+                       "images/s1-06-1.jpg",
+                       "images/s1-06-2.jpg",
+                       "images/s1-06-3.jpg",
+                       "images/s1-06-4.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Undead Unluck Vol. 2",
+        "series":  "Undead Unluck",
+        "condition":  "In Stock",
+        "pricePkr":  1850,
+        "qty":  1,
+        "images":  [
+                       "images/s1-07-1.jpg",
+                       "images/s1-07-2.jpg",
+                       "images/s1-07-3.jpg",
+                       "images/s1-07-4.jpg",
+                       "images/s1-07-5.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Durarara!! Vol. 4",
+        "series":  "Durarara!!",
+        "condition":  "In Stock",
+        "pricePkr":  2000,
+        "qty":  1,
+        "images":  [
+                       "images/s1-08-1.jpg",
+                       "images/s1-08-2.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Solo Leveling Vol. 4",
+        "series":  "Solo Leveling",
+        "condition":  "In Stock",
+        "pricePkr":  3000,
+        "qty":  1,
+        "images":  [
+                       "images/s1-09-1.jpg",
+                       "images/s1-09-2.jpg",
+                       "images/s1-09-3.jpg"
+                   ],
+        "description":  "Cover 8/10 condition"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Scott Pilgrim Color Edition Vol. 6",
+        "series":  "Scott Pilgrim",
+        "condition":  "In Stock",
+        "pricePkr":  3750,
+        "qty":  1,
+        "images":  [
+                       "images/s1-10-1.jpg",
+                       "images/s1-10-2.jpg",
+                       "images/s1-10-3.jpg",
+                       "images/s1-10-4.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Fullmetal Alchemist: Fullmetal Edition (Vol. 5, 7, 13)",
+        "series":  "Fullmetal Alchemist",
+        "condition":  "In Stock",
+        "pricePkr":  4500,
+        "qty":  3,
+        "images":  [
+                       "images/s1-11-1.jpg",
+                       "images/s1-11-2.jpg",
+                       "images/s1-11-3.jpg",
+                       "images/s1-11-4.jpg",
+                       "images/s1-11-5.jpg"
+                   ],
+        "description":  "Hardcover Fullmetal Edition — PKR 4,500 each",
+        "variants":  "Vol 5: 4500, Vol 7: 4500, Vol 13: 4500"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Fullmetal Alchemist Vol. 10",
+        "series":  "Fullmetal Alchemist",
+        "condition":  "In Stock",
+        "pricePkr":  1000,
+        "qty":  1,
+        "images":  [
+                       "images/s1-12-1.jpg",
+                       "images/s1-12-2.jpg",
+                       "images/s1-12-3.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Dragon Ball Z (VIZBIG Edition) Vol. 8",
+        "series":  "Dragon Ball",
+        "condition":  "In Stock",
+        "pricePkr":  4500,
+        "qty":  1,
+        "images":  [
+                       "images/s1-13-1.jpg",
+                       "images/s1-13-2.jpg",
+                       "images/s1-13-3.jpg",
+                       "images/s1-13-4.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Inuyasha (VIZBIG Edition) Vol. 5",
+        "series":  "Inuyasha",
+        "condition":  "In Stock",
+        "pricePkr":  4200,
+        "qty":  1,
+        "images":  [
+                       "images/s1-14-1.jpg",
+                       "images/s1-14-2.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "20th Century Boys Perfect Edition Vol. 3",
+        "series":  "20th Century Boys",
+        "condition":  "In Stock",
+        "pricePkr":  4250,
+        "qty":  1,
+        "images":  [
+                       "images/s1-15-1.jpg",
+                       "images/s1-15-2.jpg",
+                       "images/s1-15-3.jpg",
+                       "images/s1-15-4.jpg"
+                   ],
+        "description":  "9/10 condition"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Tokyo Ghoul:re Vol. 3",
+        "series":  "Tokyo Ghoul",
+        "condition":  "In Stock",
+        "pricePkr":  2000,
+        "qty":  1,
+        "images":  [
+                       "images/s1-16-1.jpg",
+                       "images/s1-16-2.jpg",
+                       "images/s1-16-3.jpg",
+                       "images/s1-16-4.jpg",
+                       "images/s1-16-5.jpg"
+                   ],
+        "description":  "7.5/10 condition"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Record of Ragnarok (Vol. 3, 14)",
+        "series":  "Record of Ragnarok",
+        "condition":  "In Stock",
+        "pricePkr":  "2350-3350",
+        "qty":  2,
+        "images":  [
+                       "images/s1-17-1.jpg",
+                       "images/s1-17-2.jpg",
+                       "images/s1-17-3.jpg",
+                       "images/s1-17-4.jpg",
+                       "images/s1-17-5.jpg"
+                   ],
+        "description":  "Vol 3: PKR 2,350\nVol 14: PKR 3,350",
+        "variants":  "Vol 3: 2350, Vol 14: 3350"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Gachiakuta Vol. 3",
+        "series":  "Gachiakuta",
+        "condition":  "Brand New",
+        "pricePkr":  2850,
+        "qty":  1,
+        "images":  [
+                       "images/s1-18-1.jpg",
+                       "images/s1-18-2.jpg",
+                       "images/s1-18-3.jpg",
+                       "images/s1-18-4.jpg",
+                       "images/s1-18-5.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Ragna Crimson Vol. 6",
+        "series":  "Ragna Crimson",
+        "condition":  "Brand New",
+        "pricePkr":  1850,
+        "qty":  1,
+        "images":  [
+                       "images/s1-19-1.jpg",
+                       "images/s1-19-2.jpg",
+                       "images/s1-19-3.jpg",
+                       "images/s1-19-4.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Hell\u0027s Paradise: Jigokuraku (Vol. 6, 9)",
+        "series":  "Hell\u0027s Paradise",
+        "condition":  "In Stock",
+        "pricePkr":  2000,
+        "qty":  2,
+        "images":  [
+                       "images/s1-20-1.jpg",
+                       "images/s1-20-2.jpg",
+                       "images/s1-20-3.jpg",
+                       "images/s1-20-4.jpg",
+                       "images/s1-20-5.jpg"
+                   ],
+        "description":  "PKR 2,000 each",
+        "variants":  "Vol 6: 2000, Vol 9: 2000"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Heavenly Delusion Vol. 6",
+        "series":  "Heavenly Delusion",
+        "condition":  "In Stock",
+        "pricePkr":  2250,
+        "qty":  1,
+        "images":  [
+                       "images/s1-21-1.jpg",
+                       "images/s1-21-2.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "The Witch and the Beast Vol. 2",
+        "series":  "The Witch and the Beast",
+        "condition":  "In Stock",
+        "pricePkr":  1400,
+        "qty":  1,
+        "images":  [
+                       "images/s1-22-1.jpg",
+                       "images/s1-22-2.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "The Way of the Househusband Vol. 7",
+        "series":  "The Way of the Househusband",
+        "condition":  "In Stock",
+        "pricePkr":  1850,
+        "qty":  1,
+        "images":  [
+                       "images/s1-23-1.jpg",
+                       "images/s1-23-2.jpg",
+                       "images/s1-23-3.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Attack on Titan (Vol. 4, 29, 34)",
+        "series":  "Attack on Titan",
+        "condition":  "In Stock",
+        "pricePkr":  "1350-2250",
+        "qty":  3,
+        "images":  [
+                       "images/s1-24-1.jpg",
+                       "images/s1-24-2.jpg",
+                       "images/s1-24-3.jpg",
+                       "images/s1-24-4.jpg",
+                       "images/s1-24-5.jpg"
+                   ],
+        "description":  "Vol 4 (9/10): PKR 1,500\nVol 29 (8/10): PKR 1,350\nVol 34: PKR 2,250",
+        "variants":  "Vol 4 (9/10): 1500, Vol 29 (8/10): 1350, Vol 34: 2250"
+    },
+    {
+        "category":  "Manga",
+        "title":  "Fire Force Vol. 19",
+        "series":  "Fire Force",
+        "condition":  "Brand New",
+        "pricePkr":  1750,
+        "qty":  1,
+        "images":  [
+                       "images/s1-25-1.jpg",
+                       "images/s1-25-2.jpg",
+                       "images/s1-25-3.jpg"
+                   ],
+        "description":  ""
+    },
+    {
+        "category":  "Manga",
+        "title":  "Sakamoto Days (Vol. 4, 6, 9, 16)",
+        "series":  "Sakamoto Days",
+        "condition":  "In Stock",
+        "pricePkr":  1850,
+        "qty":  4,
+        "images":  [
+                       "images/s1-26-1.jpg",
+                       "images/s1-26-2.jpg",
+                       "images/s1-26-3.jpg",
+                       "images/s1-26-4.jpg",
+                       "images/s1-26-5.jpg"
+                   ],
+        "description":  "PKR 1,850 each",
+        "variants":  "Vol 4: 1850, Vol 6: 1850, Vol 9: 1850, Vol 16: 1850"
+    },
+    {
+        "category":  "Manga",
+        "title":  "One-Punch Man (Vol. 3, 9, 13, 15)",
+        "series":  "One Punch Man",
+        "condition":  "In Stock",
+        "pricePkr":  1650,
+        "qty":  4,
+        "images":  [
+                       "images/s1-27-1.jpg",
+                       "images/s1-27-2.jpg",
+                       "images/s1-27-3.jpg",
+                       "images/s1-27-4.jpg",
+                       "images/s1-27-5.jpg"
+                   ],
+        "description":  "PKR 1,650 each (slight yellowing)",
+        "variants":  "Vol 3: 1650, Vol 9: 1650, Vol 13: 1650, Vol 15: 1650"
+    },
+    {
+        "category":  "Manga",
+        "title":  "My Love Story with Yamada-kun at Lv999 Vol. 1",
+        "series":  "My Love Story with Yamada-kun at Lv999",
+        "condition":  "Brand New",
+        "pricePkr":  2850,
+        "qty":  1,
+        "images":  [
+                       "images/s1-28-1.jpg",
+                       "images/s1-28-2.jpg",
+                       "images/s1-28-3.jpg"
                    ],
         "description":  ""
     }
